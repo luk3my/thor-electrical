@@ -1,1 +1,11 @@
-<p>404 Page not found.</p>
+{{ partial:partials/header variant="solid" }}
+
+<main class="mx-auto max-w-[var(--content-max)] px-5 py-24 text-center">
+    <h1 class="text-5xl font-bold text-primary">404</h1>
+    <p class="mt-4 text-mono-2">Page not found.</p>
+    <a href="/" class="mt-8 inline-flex rounded-lg bg-primary px-6 py-3 text-sm font-medium text-white hover:bg-primary-hover">
+        Back to home
+    </a>
+</main>
+
+{{ partial:partials/footer }}

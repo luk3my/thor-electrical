@@ -2,3 +2,49 @@
 @plugin "@tailwindcss/typography";
 @source "../views";
 @source "../../content";
+
+:root {
+    --color-primary: #1c1917;
+    --color-primary-hover: #292524;
+    --color-mono-1: #303030;
+    --color-mono-2: #71717a;
+    --color-mono-3: #d4d4d8;
+    --color-mono-4: #fafaf9;
+    --color-featured: #44403c;
+    --content-max: 1200px;
+    --color-palette-silver: #c5c5c5;
+    --color-palette-slate: #4c5b61;
+    --color-palette-sage: #829191;
+    --color-palette-stone: #949b96;
+    --color-palette-forest: #2c423f;
+}
+
+@theme inline {
+    --color-primary: var(--color-primary);
+    --color-primary-hover: var(--color-primary-hover);
+    --color-mono-1: var(--color-mono-1);
+    --color-mono-2: var(--color-mono-2);
+    --color-mono-3: var(--color-mono-3);
+    --color-mono-4: var(--color-mono-4);
+    --color-featured: var(--color-featured);
+    --font-sans: "Oswald", system-ui, sans-serif;
+}
+
+body {
+    background: #ffffff;
+    color: var(--color-primary);
+    font-family: "Oswald", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+}
+
+[x-cloak] {
+    display: none !important;
+}

@@ -4,12 +4,42 @@
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{{ (title ?? site:name) | sanitize }}</title>
-        {{ vite src="resources/js/site.js|resources/css/site.css" }}
+        <title>{{ (title ?? 'Thor Electrical Services') | sanitize }} — Thor Electrical</title>
+        <meta name="description" content="Licensed electrical services for residential and commercial projects.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+        {{# After npm install and build, replace Tailwind browser with the Vite tag. #}}
+        <script src="/js/tailwind-browser.js"></script>
+        <style type="text/tailwindcss">
+            :root {
+                --content-max: 1200px;
+            }
+            @theme {
+                --color-primary: #1c1917;
+                --color-primary-hover: #292524;
+                --color-mono-1: #303030;
+                --color-mono-2: #71717a;
+                --color-mono-3: #d4d4d8;
+                --color-mono-4: #fafaf9;
+                --color-featured: #44403c;
+                --font-sans: "Oswald", system-ui, sans-serif;
+            }
+            body {
+                background: #ffffff;
+                color: var(--color-primary);
+                font-family: "Oswald", system-ui, sans-serif;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                font-weight: 700;
+            }
+            [x-cloak] {
+                display: none !important;
+            }
+        </style>
+        <script defer src="/js/alpine.min.js"></script>
     </head>
-    <body class="bg-zinc-100 dark:bg-zinc-900 font-sans leading-normal text-zinc-800 dark:text-zinc-400">
-        <div class="mx-auto px-2 lg:min-h-screen flex flex-col items-center justify-center">
-            {{ template_content }}
-        </div>
+    <body class="min-h-full flex flex-col text-primary antialiased">
+        {{ template_content }}
     </body>
 </html>
