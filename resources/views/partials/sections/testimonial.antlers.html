@@ -7,19 +7,26 @@
             <p class="mb-4 text-sm font-medium tracking-widest text-mono-2">
                 ★★★★★
             </p>
-            <blockquote class="text-2xl font-medium leading-snug text-mono-1 md:text-3xl">
-                Thor Electrical upgraded our switchboard and rewired the kitchen.
-                Professional, on time, and they left the place spotless.
-            </blockquote>
-            <p class="mt-6 font-semibold text-primary">James Mitchell</p>
-            <p class="mt-1 text-sm text-mono-2">Homeowner, Brisbane</p>
+            {{ if testimonial_quote }}
+                <blockquote class="text-2xl font-medium leading-snug text-mono-1 md:text-3xl">
+                    {{ testimonial_quote }}
+                </blockquote>
+            {{ /if }}
+            {{ if testimonial_name }}
+                <p class="mt-6 font-semibold text-primary">{{ testimonial_name }}</p>
+            {{ /if }}
+            {{ if testimonial_role }}
+                <p class="mt-1 text-sm text-mono-2">{{ testimonial_role }}</p>
+            {{ /if }}
         </div>
-        <div class="relative aspect-[4/3] w-full overflow-hidden">
-            <img
-                src="/images/laptop_review.jpg"
-                alt="Completed electrical project"
-                class="absolute inset-0 size-full object-cover"
-            >
-        </div>
+        {{ if testimonial_image }}
+            <div class="relative aspect-[4/3] w-full overflow-hidden">
+                <img
+                    src="{{ testimonial_image:url }}"
+                    alt="{{ testimonial_image:alt ?? 'Completed electrical project' }}"
+                    class="absolute inset-0 size-full object-cover"
+                >
+            </div>
+        {{ /if }}
     </div>
 </section>

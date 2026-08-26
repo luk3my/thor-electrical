@@ -21,15 +21,15 @@
                     class="shrink-0 {{ if variant == 'solid' }}size-9 invert md:size-10{{ else }}size-10 sm:size-12 md:size-14 lg:size-16{{ /if }}"
                     aria-hidden="true"
                 >
-                <span class="whitespace-nowrap">Thor Electrical</span>
+                <span class="whitespace-nowrap">{{ business:company_name ?? 'Thor Electrical' }}</span>
             </div>
 
             <div class="flex items-center justify-end gap-3">
                 <a
-                    href="#contact"
+                    href="{{ business:header_cta_url ?? '#contact' }}"
                     class="hidden rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white transition hover:bg-primary-hover sm:inline-flex"
                 >
-                    Get a Free Quote
+                    {{ business:header_cta_text ?? 'Get a Free Quote' }}
                 </a>
                 <button
                     type="button"
@@ -55,8 +55,8 @@
             <li><a href="#services" class="transition hover:opacity-70" @click="open = false">Services</a></li>
             <li><a href="#contact" class="transition hover:opacity-70" @click="open = false">Contact Us</a></li>
             <li class="sm:hidden">
-                <a href="#contact" class="inline-flex rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white" @click="open = false">
-                    Get a Free Quote
+                <a href="{{ business:header_cta_url ?? '#contact' }}" class="inline-flex rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-white" @click="open = false">
+                    {{ business:header_cta_text ?? 'Get a Free Quote' }}
                 </a>
             </li>
         </ul>

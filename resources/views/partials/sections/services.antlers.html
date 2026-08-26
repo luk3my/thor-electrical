@@ -4,43 +4,39 @@
 <section id="services" class="py-16 md:py-20 lg:py-24">
     <div class="mx-auto max-w-[var(--content-max)] px-5">
         <div class="mx-auto max-w-[600px] text-center">
-            <h2 class="text-3xl font-bold text-primary md:text-4xl">
-                Expert Electrical Solutions for Every Project
-            </h2>
-            <p class="mt-4 text-base text-mono-2">
-                From single-room upgrades to full commercial fit-outs, we keep your
-                property powered safely and efficiently.
-            </p>
+            {{ if services_heading }}
+                <h2 class="text-3xl font-bold text-primary md:text-4xl">
+                    {{ services_heading }}
+                </h2>
+            {{ /if }}
+            {{ if services_intro }}
+                <p class="mt-4 text-base text-mono-2">
+                    {{ services_intro }}
+                </p>
+            {{ /if }}
         </div>
-        <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <article class="border border-[#4c5b61]/20 bg-[#c5c5c5]/75 p-6 transition hover:border-[#4c5b61]/40 hover:bg-[#c5c5c5]/80">
-                <img src="/images/icon-house.svg" alt="" width="48" height="48" class="mb-4">
-                <h3 class="text-lg font-bold text-[#2c423f]">Residential</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#4c5b61]">
-                    Rewires, power points, lighting, smoke alarms, and renovations
-                </p>
-            </article>
-            <article class="border border-[#4c5b61]/25 bg-[#949b96]/75 p-6 transition hover:border-[#2c423f]/40 hover:bg-[#949b96]/80">
-                <img src="/images/icon-factory.svg" alt="" width="48" height="48" class="mb-4">
-                <h3 class="text-lg font-bold text-[#2c423f]">Commercial</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#2c423f]">
-                    Fit-outs, maintenance contracts, and three-phase installations
-                </p>
-            </article>
-            <article class="border border-[#2c423f]/20 bg-[#829191]/75 p-6 transition hover:border-[#2c423f]/50">
-                <img src="/images/icon-switchboard.svg" alt="" width="48" height="48" class="mb-4">
-                <h3 class="text-lg font-bold text-[#2c423f]">Switchboards</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#2c423f]">
-                    Upgrades, safety switches, and load assessments
-                </p>
-            </article>
-            <article class="border border-[#829191]/30 bg-[#4c5b61]/25 p-6 transition hover:border-[#4c5b61]/50">
-                <img src="/images/icon-bolt.svg" alt="" width="48" height="48" class="mb-4">
-                <h3 class="text-lg font-bold text-[#2c423f]">Emergency &amp; data</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#4c5b61]">
-                    Fault finding, EV chargers, data cabling, and after-hours call-outs
-                </p>
-            </article>
-        </div>
+        {{ if services }}
+            <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {{ services }}
+                    <article class="{{ if count == 1 }}border border-[#4c5b61]/20 bg-[#c5c5c5]/75 p-6 transition hover:border-[#4c5b61]/40 hover:bg-[#c5c5c5]/80{{ elseif count == 2 }}border border-[#4c5b61]/25 bg-[#949b96]/75 p-6 transition hover:border-[#2c423f]/40 hover:bg-[#949b96]/80{{ elseif count == 3 }}border border-[#2c423f]/20 bg-[#829191]/75 p-6 transition hover:border-[#2c423f]/50{{ else }}border border-[#829191]/30 bg-[#4c5b61]/25 p-6 transition hover:border-[#4c5b61]/50{{ /if }}">
+                        {{ if icon == 'house' }}
+                            <img src="/images/icon-house.svg" alt="" width="48" height="48" class="mb-4">
+                        {{ elseif icon == 'factory' }}
+                            <img src="/images/icon-factory.svg" alt="" width="48" height="48" class="mb-4">
+                        {{ elseif icon == 'switchboard' }}
+                            <img src="/images/icon-switchboard.svg" alt="" width="48" height="48" class="mb-4">
+                        {{ else }}
+                            <img src="/images/icon-bolt.svg" alt="" width="48" height="48" class="mb-4">
+                        {{ /if }}
+                        {{ if title }}
+                            <h3 class="text-lg font-bold text-[#2c423f]">{{ title }}</h3>
+                        {{ /if }}
+                        {{ if description }}
+                            <p class="mt-2 text-sm leading-relaxed text-[#4c5b61]">{{ description }}</p>
+                        {{ /if }}
+                    </article>
+                {{ /services }}
+            </div>
+        {{ /if }}
     </div>
 </section>

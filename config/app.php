@@ -123,4 +123,16 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'file'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Block Search Engines
+    |--------------------------------------------------------------------------
+    |
+    | When true, sends noindex headers and serves a restrictive robots.txt.
+    | Use for staging/demo sites that should not appear in search results.
+    |
+    */
+
+    'block_search_engines' => env('BLOCK_SEARCH_ENGINES', false),
+
 ];

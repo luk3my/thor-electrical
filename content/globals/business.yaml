@@ -1,0 +1,10 @@
+title: Business
+data:
+  company_name: 'Thor Electrical'
+  footer_blurb: 'Licensed electrical services for homes, businesses, and light industrial sites across South East Queensland.'
+  phone: '+61 7 3000 0000'
+  email: hello@thorelectrical.com.au
+  address: '42 Industrial Ave, Brisbane QLD 4000, Australia'
+  copyright_name: 'Thor Electrical Services'
+  header_cta_text: 'Get a Free Quote'
+  header_cta_url: '#contact'

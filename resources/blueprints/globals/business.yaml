@@ -1,0 +1,49 @@
+title: Business
+tabs:
+  main:
+    display: Business details
+    sections:
+      -
+        fields:
+          -
+            handle: company_name
+            field:
+              type: text
+              display: Company name
+          -
+            handle: footer_blurb
+            field:
+              type: textarea
+              display: Footer description
+          -
+            handle: phone
+            field:
+              type: text
+              display: Phone
+              input_type: tel
+          -
+            handle: email
+            field:
+              type: text
+              display: Email
+              input_type: email
+          -
+            handle: address
+            field:
+              type: textarea
+              display: Address
+          -
+            handle: copyright_name
+            field:
+              type: text
+              display: Copyright name
+          -
+            handle: header_cta_text
+            field:
+              type: text
+              display: Header button text
+          -
+            handle: header_cta_url
+            field:
+              type: text
+              display: Header button link

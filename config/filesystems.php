@@ -63,8 +63,8 @@ return [
 
         'assets' => [
             'driver' => 'local',
-            'root' => public_path('assets'),
-            'url' => '/assets',
+            'root' => public_path('images'),
+            'url' => '/images',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

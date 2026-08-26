@@ -5,11 +5,14 @@
     <div class="mx-auto max-w-[var(--content-max)] px-5 py-14">
         <div class="grid gap-12 lg:grid-cols-2">
             <div>
-                <p class="text-4xl font-bold text-white">Thor Electrical</p>
-                <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/90">
-                    Licensed electrical services for homes, businesses, and light
-                    industrial sites across South East Queensland.
-                </p>
+                {{ if business:company_name }}
+                    <p class="text-4xl font-bold text-white">{{ business:company_name }}</p>
+                {{ /if }}
+                {{ if business:footer_blurb }}
+                    <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/90">
+                        {{ business:footer_blurb }}
+                    </p>
+                {{ /if }}
             </div>
             <div class="grid gap-10 sm:grid-cols-2">
                 <div>
@@ -24,28 +27,36 @@
                     </ul>
                 </div>
                 <div class="space-y-6">
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wide">
-                            Location
-                        </h3>
-                        <div class="mt-3 rounded-lg bg-[#303030] px-3 py-3 text-xs leading-relaxed">
-                            42 Industrial Ave, Brisbane QLD 4000, Australia
+                    {{ if business:address }}
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wide">
+                                Location
+                            </h3>
+                            <div class="mt-3 rounded-lg bg-[#303030] px-3 py-3 text-xs leading-relaxed">
+                                {{ business:address | nl2br }}
+                            </div>
                         </div>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-bold uppercase tracking-wide">
-                            Contact us
-                        </h3>
-                        <div class="mt-3 rounded-lg bg-[#303030] px-3 py-3 text-xs leading-relaxed">
-                            <p>+61 7 3000 0000</p>
-                            <p class="mt-1">hello@thorelectrical.com.au</p>
+                    {{ /if }}
+                    {{ if business:phone || business:email }}
+                        <div>
+                            <h3 class="text-sm font-bold uppercase tracking-wide">
+                                Contact us
+                            </h3>
+                            <div class="mt-3 rounded-lg bg-[#303030] px-3 py-3 text-xs leading-relaxed">
+                                {{ if business:phone }}
+                                    <p>{{ business:phone }}</p>
+                                {{ /if }}
+                                {{ if business:email }}
+                                    <p class="mt-1">{{ business:email }}</p>
+                                {{ /if }}
+                            </div>
                         </div>
-                    </div>
+                    {{ /if }}
                 </div>
             </div>
         </div>
         <p class="mt-16 border-t border-[#222] pt-6 text-center text-sm text-white/70">
-            Copyright © {{ now | format('Y') }} Thor Electrical Services.
+            Copyright © {{ now | format('Y') }} {{ business:copyright_name ?? business:company_name }}.
         </p>
     </div>
 </footer>

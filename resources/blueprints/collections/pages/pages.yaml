@@ -1,0 +1,213 @@
+title: Pages
+tabs:
+  hero:
+    display: Hero
+    sections:
+      -
+        fields:
+          -
+            handle: hero_image
+            field:
+              type: assets
+              display: Background image
+              container: assets
+              max_files: 1
+              mode: list
+          -
+            handle: hero_tagline
+            field:
+              type: textarea
+              display: Tagline
+              character_limit: 300
+          -
+            handle: hero_cta_text
+            field:
+              type: text
+              display: Button text
+              width: 50
+          -
+            handle: hero_cta_url
+            field:
+              type: text
+              display: Button link
+              width: 50
+              input_type: url
+  about:
+    display: About
+    sections:
+      -
+        fields:
+          -
+            handle: about_image
+            field:
+              type: assets
+              display: Image
+              container: assets
+              max_files: 1
+              mode: list
+          -
+            handle: about_heading
+            field:
+              type: text
+              display: Heading
+          -
+            handle: about_body
+            field:
+              type: textarea
+              display: Body
+          -
+            handle: about_reasons
+            field:
+              type: list
+              display: Why choose us
+          -
+            handle: about_cta_text
+            field:
+              type: text
+              display: Button text
+              width: 50
+          -
+            handle: about_cta_url
+            field:
+              type: text
+              display: Button link
+              width: 50
+  services:
+    display: Services
+    sections:
+      -
+        fields:
+          -
+            handle: services_heading
+            field:
+              type: text
+              display: Heading
+          -
+            handle: services_intro
+            field:
+              type: textarea
+              display: Introduction
+          -
+            handle: services
+            field:
+              type: replicator
+              display: Service cards
+              sets:
+                service:
+                  display: Service
+                  fields:
+                    -
+                      handle: title
+                      field:
+                        type: text
+                        display: Title
+                    -
+                      handle: description
+                      field:
+                        type: textarea
+                        display: Description
+                    -
+                      handle: icon
+                      field:
+                        type: select
+                        display: Icon
+                        options:
+                          house: House
+                          factory: Factory
+                          switchboard: Switchboard
+                          bolt: Bolt
+  testimonial:
+    display: Testimonial
+    sections:
+      -
+        fields:
+          -
+            handle: testimonial_quote
+            field:
+              type: textarea
+              display: Quote
+          -
+            handle: testimonial_name
+            field:
+              type: text
+              display: Name
+              width: 50
+          -
+            handle: testimonial_role
+            field:
+              type: text
+              display: Role / location
+              width: 50
+          -
+            handle: testimonial_image
+            field:
+              type: assets
+              display: Image
+              container: assets
+              max_files: 1
+              mode: list
+  gallery:
+    display: Gallery
+    sections:
+      -
+        fields:
+          -
+            handle: gallery_heading
+            field:
+              type: text
+              display: Heading
+          -
+            handle: gallery_intro
+            field:
+              type: textarea
+              display: Introduction
+          -
+            handle: gallery_image
+            field:
+              type: assets
+              display: Image
+              container: assets
+              max_files: 1
+              mode: list
+  cta:
+    display: Call to action
+    sections:
+      -
+        fields:
+          -
+            handle: cta_image
+            field:
+              type: assets
+              display: Background image
+              container: assets
+              max_files: 1
+              mode: list
+          -
+            handle: cta_heading
+            field:
+              type: text
+              display: Heading
+          -
+            handle: cta_primary_text
+            field:
+              type: text
+              display: Primary button text
+              width: 50
+          -
+            handle: cta_primary_url
+            field:
+              type: text
+              display: Primary button link
+              width: 50
+          -
+            handle: cta_secondary_text
+            field:
+              type: text
+              display: Secondary button text
+              width: 50
+          -
+            handle: cta_secondary_url
+            field:
+              type: text
+              display: Secondary button link
+              width: 50
